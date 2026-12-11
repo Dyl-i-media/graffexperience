@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>WallSpray | Spray Paint Simulator</title>
+  <meta name="description" content="An interactive spray paint simulator. Pick a can and tag the wall.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- The wall: four stacked canvases (wall, paint, texture overlay, cursor) -->
+  <div id="stage" class="stage" tabindex="0" role="application"
+       aria-label="Spray wall. Use the arrow keys to move the nozzle, hold Space to spray, and the square bracket keys to change distance from the wall. Press the question mark button for all controls.">
+    <canvas id="wall" aria-hidden="true"></canvas>
+    <canvas id="paint" aria-hidden="true"></canvas>
+    <canvas id="tex" aria-hidden="true"></canvas>
+    <canvas id="cursor" aria-hidden="true"></canvas>
+    <div id="hint" class="hint" aria-hidden="true">Pick a can, then press and hold to spray</div>
+  </div>
+
+  <!-- Top left: distance slider + paint left -->
+  <div class="hud">
+    <div class="spray-slider" id="sliderBox">
+      <label for="distance" class="stencil">Distance</label>
+      <div class="cone-wrap">
+        <div class="cone-fx"><div class="cone" aria-hidden="true"></div></div>
+        <input type="range" id="distance" min="0" max="100" value="35" aria-valuetext="Medium">
+      </div>
+      <div class="scale stencil" aria-hidden="true"><span>Close</span><span>Far</span></div>
+    </div>
+    <div class="level-row">
+      <span class="stencil" id="levelLabel">Paint</span>
+      <div class="meter" role="progressbar" aria-labelledby="levelLabel"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="meter">
+        <div id="levelFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top right: tools -->
+  <nav class="tools" aria-label="Tools">
+    <button type="button" class="chip" id="wallBtn" aria-label="Change wall, currently Brick">Wall: Brick</button>
+    <button type="button" class="chip" id="undo" disabled>Undo</button>
+    <button type="button" class="chip" id="clear">Clean</button>
+    <button type="button" class="chip" id="save">Save</button>
+    <button type="button" class="chip" id="sound" aria-pressed="true">Sound on</button>
+    <button type="button" class="chip" id="helpBtn" aria-expanded="false" aria-controls="help" aria-label="Help and controls">?</button>
+  </nav>
+
+  <div id="help" class="help" hidden>
+    <h2 class="stencil">Controls</h2>
+    <ul>
+      <li><strong>Mouse / touch:</strong> press and hold to spray. Scroll wheel changes distance.</li>
+      <li><strong>Keyboard:</strong> arrow keys move (Shift = faster), Space or Enter sprays.</li>
+      <li><kbd>[</kbd> / <kbd>]</kbd> move the can closer / further from the wall.</li>
+      <li><kbd>1</kbd> to <kbd>0</kbd> pick a can, <kbd>R</kbd> picks rainbow.</li>
+      <li><kbd>W</kbd> or the Wall button changes the wall (brick, concrete, plaster, wood). It clears the wall, and Undo brings your painting back.</li>
+      <li><kbd>Ctrl</kbd> + <kbd>Z</kbd> undoes.</li>
+      <li>Shake the mouse quickly side to side (without pressing) to shake the can and refill it. You can also click the can you are holding.</li>
+      <li>Stay close for heavy paint and drips, move back for a light mist.</li>
+    </ul>
+  </div>
+
+  <!-- Bottom: row of spray cans (built in script.js) -->
+  <div class="cans" id="cans" role="group" aria-label="Spray cans, choose a colour"></div>
+
+  <div id="live" class="sr-only" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
